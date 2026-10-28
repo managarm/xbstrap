@@ -131,8 +131,9 @@ def _compose_xbps_script(pkg, phases):
                 )
         if phase_steps:
             step_sh.append(
-                phase + ")\n"
-                + "".join(f"    {step}\n" for step in phase_steps)
+                phase
+                + ")\n"
+                + "".join(f"    {step} || exit\n" for step in phase_steps)
                 + "    ;;\n"
             )
 
