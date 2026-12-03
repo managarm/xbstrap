@@ -134,10 +134,10 @@ def do_init(args):
         os.makedirs("cargo-home", exist_ok=True)
         shutil.copy(os.path.join(args.src_root, cfg.cargo_config_toml), "cargo-home/config.toml")
 
-        container = cfg._site_yml.get("container", dict())
-        if "build_mount" in container:
-            build_root = container["build_mount"]
-            source_root = container["src_mount"]
+        build_yml = cfg.container_build_yml
+        if cfg.container_runtime is not None and "build_mount" in build_yml:
+            build_root = build_yml["build_mount"]
+            source_root = build_yml["src_mount"]
         else:
             eprint("Using non-Docker build")
             build_root = os.getcwd()
