@@ -3411,6 +3411,9 @@ def checkout_src(cfg, src, settings):
                         prefix = source["extract_path"] + "/"
                     if info.name.startswith(prefix):
                         info.name = src.name + "/" + info.name[len(prefix) :]
+                        # Hard link targets are archive paths; rename them like the members.
+                        if info.islnk() and info.linkname.startswith(prefix):
+                            info.linkname = src.name + "/" + info.linkname[len(prefix) :]
                         tar.extract(info, src.sub_dir)
     else:
         # VCS-less sources.
