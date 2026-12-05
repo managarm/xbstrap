@@ -55,7 +55,7 @@ class CompletionInstall(install):
 
 setup(
     name="xbstrap",
-    version="0.39",
+    version="0.40",
     packages=find_packages(),
     package_data={"xbstrap": ["schema.yml"]},
     install_requires=[
