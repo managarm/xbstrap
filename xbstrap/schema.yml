@@ -45,6 +45,44 @@ definitions:
         items:
             type: string
 
+    'xbps_script_steps':
+        type: array
+        items:
+            type: object
+            additionalProperties: false
+            properties:
+                'args':
+                    oneOf:
+                      - type: string
+                      - type: array
+                        items:
+                            type: string
+
+    # Steps of hooks that xbps also runs when the package is updated.
+    'xbps_update_script_steps':
+        type: array
+        items:
+            type: object
+            additionalProperties: false
+            properties:
+                'args':
+                    oneOf:
+                      - type: string
+                      - type: array
+                        items:
+                            type: string
+                'on_update': { type: boolean }
+
+    'xbps_scripts':
+        type: object
+        additionalProperties: false
+        properties:
+            'pre_install': { $ref: '#/definitions/xbps_update_script_steps' }
+            'post_install': { $ref: '#/definitions/xbps_update_script_steps' }
+            'pre_remove': { $ref: '#/definitions/xbps_update_script_steps' }
+            'post_remove': { $ref: '#/definitions/xbps_script_steps' }
+            'purge': { $ref: '#/definitions/xbps_script_steps' }
+
     'task_deps':
         type: array
         items:
@@ -363,22 +401,7 @@ properties:
                             'uid': { type: integer, minimum: 0 }
                             'gid': { type: integer, minimum: 0 }
                             'mode': { type: string, pattern: '^[0-7]{3,4}$' }
-                'scripts':
-                    type: object
-                    additionalProperties: false
-                    properties:
-                        'post_install':
-                            type: array
-                            items:
-                                type: object
-                                additionalProperties: false
-                                properties:
-                                    'args':
-                                        oneOf:
-                                          - type: string
-                                          - type: array
-                                            items:
-                                                type: string
+                'scripts': { $ref: '#/definitions/xbps_scripts' }
                 'subpackages':
                     type: array
                     items:
@@ -390,6 +413,7 @@ properties:
                             'include':
                                 type: array
                                 items: { type: string }
+                            'scripts': { $ref: '#/definitions/xbps_scripts' }
                 'rootfs':
                     type: string
     'tasks':
