@@ -113,10 +113,9 @@ def compare_version(v1, v2):
 
 
 def _compose_xbps_script(pkg, phases):
-    # Subpackages share the YAML of the main package but do not inherit its scripts.
-    if not pkg.is_main_pkg:
-        return None
-    scripts = pkg._this_yml.get("scripts", dict())
+    # Subpackages only get their own scripts, not the ones of the main package.
+    pkg_yml = pkg._this_yml if pkg.is_main_pkg else pkg._subpkg_yml
+    scripts = pkg_yml.get("scripts", dict())
     step_sh = []
     for phase, key in phases:
         phase_steps = []
