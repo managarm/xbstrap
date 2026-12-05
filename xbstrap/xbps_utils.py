@@ -120,15 +120,18 @@ def _compose_xbps_script(pkg, phases):
         for step_yml in scripts.get(key, []):
             args_yml = step_yml["args"]
             if isinstance(args_yml, str):
-                phase_steps.append("(eval " + shlex.quote(args_yml) + ")")
+                step = "(eval " + shlex.quote(args_yml) + ")"
             else:
-                phase_steps.append(
+                step = (
                     "(exec `which "
                     + shlex.quote(args_yml[0])
                     + "`"
                     + "".join(" " + shlex.quote(q) for q in args_yml[1:])
                     + ")"
                 )
+            if not step_yml.get("on_update", True):
+                step = '[ "$4" = yes ] || ' + step
+            phase_steps.append(step)
         if phase_steps:
             step_sh.append(
                 phase

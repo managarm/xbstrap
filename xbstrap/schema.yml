@@ -58,6 +58,21 @@ definitions:
                         items:
                             type: string
 
+    # Steps of hooks that xbps also runs when the package is updated.
+    'xbps_update_script_steps':
+        type: array
+        items:
+            type: object
+            additionalProperties: false
+            properties:
+                'args':
+                    oneOf:
+                      - type: string
+                      - type: array
+                        items:
+                            type: string
+                'on_update': { type: boolean }
+
     'task_deps':
         type: array
         items:
@@ -380,10 +395,9 @@ properties:
                     type: object
                     additionalProperties: false
                     properties:
-                        'pre_install': { $ref: '#/definitions/xbps_script_steps' }
-                        'post_install':
-                            { $ref: '#/definitions/xbps_script_steps' }
-                        'pre_remove': { $ref: '#/definitions/xbps_script_steps' }
+                        'pre_install': { $ref: '#/definitions/xbps_update_script_steps' }
+                        'post_install': { $ref: '#/definitions/xbps_update_script_steps' }
+                        'pre_remove': { $ref: '#/definitions/xbps_update_script_steps' }
                         'post_remove': { $ref: '#/definitions/xbps_script_steps' }
                         'purge': { $ref: '#/definitions/xbps_script_steps' }
                 'subpackages':
